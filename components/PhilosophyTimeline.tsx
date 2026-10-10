@@ -36,24 +36,32 @@ export const PhilosophyTimeline: React.FC<PhilosophyTimelineProps> = ({
               {philosophyTitle}
             </h2>
 
-            <div className="mt-6 space-y-4 text-muted text-base sm:text-lg leading-[1.6]">
-              {philosophy.paragraphs.map((para, i) => {
-                // If text contains **The result:**
-                if (para.includes("**The result:**")) {
-                  const parts = para.split("**The result:**");
-                  return (
-                    <div
-                      key={i}
-                      className="p-4 rounded-card bg-[#E6F2FF]/60 border border-primary/20 text-ink text-sm sm:text-base font-medium mt-6"
-                    >
-                      <span className="text-primary font-bold">The result: </span>
-                      <span className="text-ink">{parts[1]}</span>
-                    </div>
-                  );
-                }
-                return <p key={i}>{para}</p>;
-              })}
-            </div>
+            {philosophy.subtitle && (
+              <p className="mt-5 text-base sm:text-lg lg:text-xl text-ink/80 leading-relaxed font-normal">
+                {philosophy.subtitle}
+              </p>
+            )}
+
+            {philosophy.paragraphs && philosophy.paragraphs.length > 0 && (
+              <div className="mt-6 space-y-4 text-muted text-base sm:text-lg leading-[1.6]">
+                {philosophy.paragraphs.map((para, i) => {
+                  // If text contains **The result:**
+                  if (para.includes("**The result:**")) {
+                    const parts = para.split("**The result:**");
+                    return (
+                      <div
+                        key={i}
+                        className="p-4 rounded-card bg-[#E6F2FF]/60 border border-primary/20 text-ink text-sm sm:text-base font-medium mt-6"
+                      >
+                        <span className="text-primary font-bold">The result: </span>
+                        <span className="text-ink">{parts[1]}</span>
+                      </div>
+                    );
+                  }
+                  return <p key={i}>{para}</p>;
+                })}
+              </div>
+            )}
 
             <div className="mt-8 flex items-center gap-4">
               <a

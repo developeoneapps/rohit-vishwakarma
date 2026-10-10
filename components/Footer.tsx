@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { FooterData, ContactData, SocialLink, SiteMeta } from "@/lib/content";
 import DynamicIcon from "./DynamicIcon";
 import { ArrowUpRight, Mail, Calendar, Heart } from "lucide-react";
@@ -77,12 +78,36 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-gray-400">
+        <div className="pt-8 flex flex-col lg:flex-row items-center justify-between gap-6 text-sm text-gray-400">
           {/* Left: Copyright */}
           <div>
             <p>
-              &copy; {currentYear} {siteMeta.name}. Built the Hard Way, Accelerated by AI.
+              &copy; {currentYear} {siteMeta.name}. All rights reserved.
             </p>
+          </div>
+
+          {/* Center: Legal Pages */}
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-gray-400">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-white transition-colors underline-offset-4 hover:underline"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-gray-600">•</span>
+            <Link
+              href="/terms-of-service"
+              className="hover:text-white transition-colors underline-offset-4 hover:underline"
+            >
+              Terms &amp; Services
+            </Link>
+            <span className="text-gray-600">•</span>
+            <Link
+              href="/refund-policy"
+              className="hover:text-white transition-colors underline-offset-4 hover:underline"
+            >
+              Refund Policy
+            </Link>
           </div>
 
           {/* Right: Email & Social Links */}

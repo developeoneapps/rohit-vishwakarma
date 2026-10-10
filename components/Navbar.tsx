@@ -44,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({ siteMeta, socials, contact }) =>
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#12151D]/90 backdrop-blur-md py-4 border-b border-white/10 shadow-lg"
+          ? "bg-black/90 backdrop-blur-md py-4 border-b border-white/10 shadow-lg"
           : "bg-transparent py-6"
       }`}
     >
@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({ siteMeta, socials, contact }) =>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#12151D] border-b border-white/10 px-6 py-6 transition-all">
+        <div className="md:hidden bg-black border-b border-white/10 px-6 py-6 transition-all">
           <nav className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <a

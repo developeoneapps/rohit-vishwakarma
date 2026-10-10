@@ -4,7 +4,7 @@ site_meta:
   title: "Mobile App Engineer & AI-Accelerated Full-Stack Developer"
 
 hero:
-  profile_image: ""
+  profile_image: "/profile.jpg"
   headline: "I turn ambitious ideas into live products."
   description: "With 6 years of deep native mobile expertise (Android & Flutter) and modern AI-agent workflows, I architect, build, and deploy complete full-stack applications in weeks, not months."
   cta_primary_label: "View My Work"
@@ -25,7 +25,7 @@ socials:
 section_titles:
   connect: "Let's Connect"
   stats: "The Numbers"
-  philosophy: "Built the Hard Way. Accelerated by AI."
+  philosophy: "I turn ambitious ideas into live products."
   tech_stack: "Technology Stack"
   timeline: "Career Timeline"
   industries: "Industries I Build For"
@@ -44,9 +44,8 @@ stats:
     label: "to Launch Full-Stack AI-Accelerated Apps"
 
 philosophy:
+  subtitle: "With 6 years of deep native mobile expertise (Android & Flutter) and modern AI-agent workflows, I architect, build, and deploy complete full-stack applications in weeks, not months."
   paragraphs:
-    - "Years of experience taught me that great software requires a rock-solid foundation. For 6 years, I engineered complex Android and iOS applications completely manually—mastering memory management, native UI, state management, and debugging."
-    - "Today, I leverage AI agents to multiply that output. By automating backend API generation, database structuring, and boilerplate, I can execute full-stack architecture and custom VPS deployments at unprecedented speeds."
     - "**The result:** You get the speed of an AI developer, safeguarded by the rigorous quality control of a veteran native engineer."
 
 tech_stack:

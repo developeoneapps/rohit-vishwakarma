@@ -46,6 +46,7 @@ export interface StatItem {
 }
 
 export interface PhilosophyData {
+  subtitle?: string;
   paragraphs: string[];
 }
 
