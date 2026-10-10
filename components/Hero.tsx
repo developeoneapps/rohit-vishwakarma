@@ -98,9 +98,9 @@ export const Hero: React.FC<HeroProps> = ({ siteMeta, hero, contact }) => {
                   loading="eager"
                   style={{
                     maskImage:
-                      "linear-gradient(to bottom, black 0%, black 54%, rgba(0,0,0,0.7) 68%, rgba(0,0,0,0.2) 80%, transparent 90%, transparent 100%)",
+                      "linear-gradient(to bottom, black 0%, black 63%, rgba(0,0,0,0.75) 75%, rgba(0,0,0,0.3) 86%, transparent 94%, transparent 100%)",
                     WebkitMaskImage:
-                      "linear-gradient(to bottom, black 0%, black 54%, rgba(0,0,0,0.7) 68%, rgba(0,0,0,0.2) 80%, transparent 90%, transparent 100%)",
+                      "linear-gradient(to bottom, black 0%, black 63%, rgba(0,0,0,0.75) 75%, rgba(0,0,0,0.3) 86%, transparent 94%, transparent 100%)",
                   }}
                 />
 
@@ -109,12 +109,12 @@ export const Hero: React.FC<HeroProps> = ({ siteMeta, hero, contact }) => {
                   className="absolute inset-0 pointer-events-none z-10"
                   style={{
                     background: [
-                      // Enhanced smooth blend on left shoulder (viewer's left)
-                      "radial-gradient(ellipse 60% 48% at 0% 76%, #000000 0%, rgba(0,0,0,0.92) 35%, rgba(0,0,0,0.5) 70%, transparent 100%)",
+                      // Smooth blend on lower left shoulder (viewer's left)
+                      "radial-gradient(ellipse 52% 40% at 0% 82%, #000000 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.4) 65%, transparent 100%)",
                       // Soft blend on lower-right shoulder edge
-                      "radial-gradient(ellipse 48% 38% at 100% 82%, #000000 0%, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.35) 70%, transparent 100%)",
-                      // Full-width vertical fade across lower torso and chest
-                      "linear-gradient(to bottom, transparent 0%, transparent 54%, rgba(0,0,0,0.15) 62%, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0.85) 80%, #000000 88%, #000000 100%)",
+                      "radial-gradient(ellipse 45% 34% at 100% 84%, #000000 0%, rgba(0,0,0,0.8) 30%, rgba(0,0,0,0.3) 65%, transparent 100%)",
+                      // Full-width vertical fade across lower torso (starts at 63% to hide shoulders 5% more)
+                      "linear-gradient(to bottom, transparent 0%, transparent 63%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.55) 80%, rgba(0,0,0,0.85) 88%, #000000 93%, #000000 100%)",
                     ].join(", "),
                   }}
                 />
