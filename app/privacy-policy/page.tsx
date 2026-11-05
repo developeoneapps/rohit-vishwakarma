@@ -19,14 +19,14 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Universal Privacy Policy | Rohit Vishwakarma (DevelopeOne Apps)",
+  title: "Universal Privacy Policy | Developone Apps",
   description:
-    "Universal Privacy Policy covering all web services, mobile applications (Android & iOS), SaaS tools, and sub-products developed by Rohit Vishwakarma / DevelopeOne Apps.",
+    "Universal Privacy Policy covering all web services, mobile applications (Android & iOS), SaaS tools, and sub-products developed by Developone Apps.",
 };
 
 export default function PrivacyPolicyPage() {
   const data = getPortfolioData();
-  const name = data.site_meta?.name || "Rohit Vishwakarma";
+  const name = data.site_meta?.name || "Developone Apps";
   const email = data.contact?.email || "developeoneapps@gmail.com";
   const currentYear = new Date().getFullYear();
 
@@ -79,7 +79,7 @@ export default function PrivacyPolicyPage() {
               <span>Scope &amp; Covered Products</span>
             </h2>
             <p>
-              This Privacy Policy applies to this website and all digital software products, mobile applications (Android &amp; iOS), Flutter apps, SaaS tools, and sub-products published or maintained by <strong>{name}</strong> (operating also under developer entities such as <strong>DevelopeOne Apps</strong> / <strong>developeoneapps</strong>), unless a specific product explicitly provides its own separate privacy policy.
+              This Privacy Policy applies to this website and all digital software products, mobile applications (Android &amp; iOS), Flutter apps, SaaS tools, and sub-products published or maintained by <strong>{name}</strong> (operating also under developer handles such as <strong>developeoneapps</strong>), unless a specific product explicitly provides its own separate privacy policy.
             </p>
             <p>
               Depending on whether you use our website or download one of our mobile applications, the following categories of information may be handled:
@@ -297,7 +297,7 @@ export default function PrivacyPolicyPage() {
             <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="font-bold text-ink">{name}</p>
-                <p className="text-sm text-gray-500">Developer Entity: DevelopeOne Apps</p>
+                <p className="text-sm text-gray-500">Developer Entity: Developone Apps</p>
                 <a href={`mailto:${email}`} className="text-sm text-primary font-medium hover:underline mt-1 inline-block">
                   {email}
                 </a>
@@ -317,7 +317,7 @@ export default function PrivacyPolicyPage() {
       {/* Footer */}
       <footer className="bg-black text-gray-400 py-10 border-t border-white/10 text-sm">
         <div className="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>&copy; {currentYear} {name} (DevelopeOne Apps). All rights reserved.</p>
+          <p>&copy; {currentYear} {name}. All rights reserved.</p>
           <div className="flex items-center gap-6 text-xs sm:text-sm">
             <Link href="/privacy-policy" className="text-white hover:underline">Privacy Policy</Link>
             <Link href="/terms-of-service" className="hover:text-white transition-colors">Terms &amp; Services</Link>

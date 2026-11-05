@@ -1,6 +1,6 @@
 ---
 site_meta:
-  name: "Rohit Vishwakarma"
+  name: "Developone Apps"
   title: "Mobile App Engineer & AI-Accelerated Full-Stack Developer"
 
 hero:

@@ -16,14 +16,14 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Refund Policy | Rohit Vishwakarma",
+  title: "Refund Policy | Developone Apps",
   description:
-    "Refund Policy for mobile applications (Google Play Store) and milestone payment terms for custom software engineering projects with Rohit Vishwakarma.",
+    "Refund Policy for mobile applications (Google Play Store) and milestone payment terms for custom software engineering projects with Developone Apps.",
 };
 
 export default function RefundPolicyPage() {
   const data = getPortfolioData();
-  const name = data.site_meta?.name || "Rohit Vishwakarma";
+  const name = data.site_meta?.name || "Developone Apps";
   const email = data.contact?.email || "developeoneapps@gmail.com";
   const currentYear = new Date().getFullYear();
 
@@ -76,7 +76,7 @@ export default function RefundPolicyPage() {
               <span>Mobile Applications (Play Store &amp; Sub-Products)</span>
             </h2>
             <p>
-              For mobile applications published by <strong>{name}</strong> (DevelopeOne Apps) on the Google Play Store or other digital app marketplaces, refunds and pricing are governed strictly by the product model:
+              For mobile applications published by <strong>{name}</strong> on the Google Play Store or other digital app marketplaces, refunds and pricing are governed strictly by the product model:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

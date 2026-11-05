@@ -19,14 +19,14 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms & Services | Rohit Vishwakarma (DevelopeOne Apps)",
+  title: "Terms & Services | Developone Apps",
   description:
-    "Terms and Conditions governing web services, mobile applications (Google Play Store), sub-products, and custom software engineering engagements with Rohit Vishwakarma / DevelopeOne Apps.",
+    "Terms and Conditions governing web services, mobile applications (Google Play Store), sub-products, and custom software engineering engagements with Developone Apps.",
 };
 
 export default function TermsOfServicePage() {
   const data = getPortfolioData();
-  const name = data.site_meta?.name || "Rohit Vishwakarma";
+  const name = data.site_meta?.name || "Developone Apps";
   const email = data.contact?.email || "developeoneapps@gmail.com";
   const currentYear = new Date().getFullYear();
 
@@ -59,7 +59,7 @@ export default function TermsOfServicePage() {
             Terms &amp; Services
           </h1>
           <p className="mt-4 text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed">
-            These terms govern your access to this portfolio website, mobile applications published under <strong>DevelopeOne Apps</strong>, and custom software engineering engagements.
+            These terms govern your access to this portfolio website, mobile applications published under <strong>Developone Apps</strong>, and custom software engineering engagements.
           </p>
           <div className="mt-6 flex flex-wrap gap-4 text-xs text-gray-400">
             <span>Effective Date: October 1, 2026</span>
@@ -81,14 +81,14 @@ export default function TermsOfServicePage() {
               <span>Introduction, Eligibility &amp; Acceptance</span>
             </h2>
             <p>
-              This Agreement (&ldquo;Terms&rdquo;, &ldquo;Terms and Conditions&rdquo;) is entered into between you or the entity you represent (&ldquo;You&rdquo;, &ldquo;User&rdquo;, &ldquo;Client&rdquo;) and <strong>{name}</strong> (operating professionally under developer entities including <strong>DevelopeOne Apps</strong> / <strong>developeoneapps</strong>, referred to as &ldquo;Engineer&rdquo;, &ldquo;I&rdquo;, &ldquo;me&rdquo;, or &ldquo;we&rdquo;).
+              This Agreement (&ldquo;Terms&rdquo;, &ldquo;Terms and Conditions&rdquo;) is entered into between you or the entity you represent (&ldquo;You&rdquo;, &ldquo;User&rdquo;, &ldquo;Client&rdquo;) and <strong>{name}</strong> (operating professionally under developer handles such as <strong>developeoneapps</strong>, referred to as &ldquo;Engineer&rdquo;, &ldquo;I&rdquo;, &ldquo;me&rdquo;, or &ldquo;we&rdquo;).
             </p>
             <p>
               These Terms govern your access to:
             </p>
             <ul className="space-y-2 ml-2 list-disc list-inside text-gray-700 text-sm sm:text-base">
               <li>This developer portfolio website.</li>
-              <li>Software products and mobile applications (Android/iOS) published under DevelopeOne Apps on Google Play Store or digital marketplaces.</li>
+              <li>Software products and mobile applications (Android/iOS) published under Developone Apps on Google Play Store or digital marketplaces.</li>
               <li>Custom mobile app engineering, full-stack architecture, consulting, and AI-accelerated development services.</li>
               <li>Online invoice payments and digital service transactions.</li>
             </ul>
@@ -334,7 +334,7 @@ export default function TermsOfServicePage() {
             <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="font-bold text-ink">{name}</p>
-                <p className="text-sm text-gray-500">Developer Entity: DevelopeOne Apps</p>
+                <p className="text-sm text-gray-500">Developer Entity: Developone Apps</p>
                 <a href={`mailto:${email}`} className="text-sm text-primary font-medium hover:underline mt-1 inline-block">
                   {email}
                 </a>
@@ -354,7 +354,7 @@ export default function TermsOfServicePage() {
       {/* Footer */}
       <footer className="bg-black text-gray-400 py-10 border-t border-white/10 text-sm">
         <div className="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>&copy; {currentYear} {name} (DevelopeOne Apps). All rights reserved.</p>
+          <p>&copy; {currentYear} {name}. All rights reserved.</p>
           <div className="flex items-center gap-6 text-xs sm:text-sm">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms-of-service" className="text-white hover:underline">Terms &amp; Services</Link>
