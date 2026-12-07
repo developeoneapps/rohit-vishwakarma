@@ -11,10 +11,10 @@
    - **App Name:** Sugar AI (Android package: `com.developoneapps.characterchat`)
    - **Contact Email:** `developeoneapps@gmail.com`
    - **Effective Date:** October 1, 2026 (update Last Updated date when published)
-2. **Recommended Routes on `rohit-vishwakarma.developeoneapps.workers.dev`:**
-   - Dedicated Privacy Policy URL (for Play Store Privacy Policy field & `legal_sheet.dart`): e.g. `/sugar-ai/privacy-policy` (or `/privacy-policy` if shared)
-   - Dedicated Delete Account URL (for Play Console **Data Safety → Delete account URL**): e.g. `/sugar-ai/delete-account` (can also link cleanly between Privacy Policy ↔ Delete Account ↔ Terms of Service)
-   - Terms of Service URL: `/terms-of-service`
+2. **Exact Routes on `rohit-vishwakarma.developeoneapps.workers.dev`:**
+   - **Privacy Policy URL** *(configured in `legal_sheet.dart` & Play Console)*: `https://rohit-vishwakarma.developeoneapps.workers.dev/sugar-ai/privacy-policy`
+   - **Delete Account URL** *(for Play Console Data Safety → Delete account URL)*: `https://rohit-vishwakarma.developeoneapps.workers.dev/sugar-ai/delete-account`
+   - **Terms of Service URL** *(configured in `legal_sheet.dart`)*: `https://rohit-vishwakarma.developeoneapps.workers.dev/terms-of-service`
 3. **Google Play Delete Account URL Checklist (All 3 Must Appear Visibly on the Deletion Page):**
    - Explicitly displays **Sugar AI** and **Developone Apps** matching the Play Store listing
    - Shows clear step-by-step instructions for requesting full account deletion **and** partial chat deletion
@@ -38,15 +38,15 @@ Your privacy, data confidentiality, and safety are treated with the highest prio
 This Privacy Policy applies to the **Sugar AI** mobile application (Android and iOS) and related web compliance pages published and maintained by **Developone Apps** (`developeoneapps`). When you use Sugar AI, the following categories of information may be processed or stored:
 
 - **Account & Profile Identifiers:**
-  - *Google Sign-In (`OAuth` via Firebase Authentication):* Display name, email address, profile photo URL, and Firebase User ID (`ownerUid`).
-  - *Guest Mode (`Anonymous Auth`):* An auto-generated Firebase anonymous identifier and persistent application device identifier (`deviceId`), requiring no email or password.
-- **Onboarding & Personalization Preferences:** Age confirmation (`18+`), gender identity, companion preferences (preferred gender, age range, visual style, vibe, and interests), app language, theme preference, and virtual currency/quota balances (stored in Cloud Firestore and local app preferences via `SharedPreferences`).
-- **AI Chat Conversations, Roleplay & Custom Companions:** Text messages exchanged with AI companions or roleplay characters, custom companion definitions and prompts created by you, and generated image/scene requests. Conversation threads are stored per user in Cloud Firestore so chat history persists across sessions. Chat prompts are transmitted securely over HTTPS to AI text and image generation providers solely to produce your requested replies and artwork.
-- **Approximate Location (IP-Based Region Only — No GPS):** When setting up a profile or opening purchase/subscription screens, Sugar AI performs a best-effort HTTPS lookup via IP geolocation services to estimate approximate `city`, `country`, and coarse coordinates (`lat`/`lng`). Sugar AI does **not** request Android OS fine/coarse GPS location permissions.
-- **Purchase, Subscription & Paywall Analytics:** Non-sensitive transaction records (`iap_transactions`, `subscription_open_logs`), including product/plan identifiers, purchase status, platform, and user region. All payment card and billing credentials are processed exclusively by Google Play In-App Billing; Developone Apps never accesses or stores payment card details.
-- **Moderation Reports & Roleplay Feedback:** Content flags or safety reports submitted via in-app Report controls (`character_reports`) and optional feature requests (`roleplay_feedback`).
-- **Technical & Diagnostic Data:** Platform identifier (`android`/`ios`), app version, language/locale preference, and crash/error diagnostics used to keep the service reliable.
-- **Advertising Identifiers (Free / Freemium Tier Only):** When ads are active for non-Premium users, the Google Mobile Ads SDK (`AdMob`) and Google User Messaging Platform (`UMP`) may read your device's resettable Advertising ID (`AD_ID`) and interaction signals to serve compliant advertisements. Active Premium subscribers have ads disabled.
+  - *Google Sign-In (`OAuth` via Firebase Authentication):* Display name (required), email address (optional — only collected if signing in with Google rather than Guest mode), profile photo URL, and Firebase User ID (`ownerUid`).
+  - *Guest Mode (`Anonymous Auth` / Persistent Device Profile):* A required display name entered during onboarding, an auto-generated Firebase anonymous identifier, and a persistent app/device identifier (`deviceId`), requiring no email or password.
+- **Onboarding & Personalization Preferences:** Required age confirmation (`18+` / `Other info`), user gender identity (`gender`), companion gender preference (`lookingFor` — categorized under *Sexual orientation* / companion matching preference in Data Safety), preferred companion age range, visual style, vibe, interests, app language, theme preference, and virtual currency/quota balances (stored in Cloud Firestore and local app preferences via `SharedPreferences`). Local companion search filtering stays strictly on-device and is not uploaded as search history.
+- **AI Chat Conversations, Roleplay & Custom Companions:** Optional user-initiated chat messages exchanged with AI companions or roleplay characters, custom companion definitions and prompts created by you, and generated image/scene requests. Conversation threads are stored per user in Cloud Firestore until deleted by the user. Chat prompts are transmitted securely over HTTPS to AI text and image generation providers solely to return your requested replies and artwork.
+- **Approximate Location (IP-Based Region Only — No GPS):** When setting up a profile or opening purchase/subscription screens, Sugar AI performs a best-effort HTTPS lookup via IP geolocation services to estimate approximate `city`, `country`, and coarse coordinates (`lat`/`lng`). Google Mobile Ads SDK (`AdMob`) also derives approximate coarse location from IP/network signals. Sugar AI does **not** request Android OS fine/coarse GPS location permissions.
+- **Purchase, Subscription & Paywall Analytics:** Optional non-sensitive transaction records (`iap_transactions` when a purchase is made) and interaction/paywall logs (`subscription_open_logs`), including product/plan identifiers, purchase status, platform, and user region. All payment card and billing credentials are processed exclusively by Google Play In-App Billing; Developone Apps never accesses or stores payment card details.
+- **Moderation Reports & Roleplay Feedback:** Optional content flags or safety reports submitted via in-app Report controls (`character_reports`) and optional roleplay requests (`roleplay_feedback`).
+- **Crash Logs, Diagnostics & App Interactions:** Technical platform metadata (`android`/`ios`), app version, language/locale preference, and SDK-level crash logs, diagnostics, and ad interaction metrics automatically collected and shared by the **Google Mobile Ads (`AdMob`) SDK** for stability, analytics, ad delivery, and fraud prevention.
+- **Advertising Identifiers (`AD_ID` — Freemium / Ad-Supported Tiers):** The Google Mobile Ads SDK (`AdMob`) and Google User Messaging Platform (`UMP`) read your device's resettable Android Advertising ID (`com.google.android.gms.permission.AD_ID`) and interaction signals for **Advertising or marketing**, **Analytics**, and **Fraud prevention, security, and compliance**. Active Premium subscribers have in-app ads disabled.
 
 ---
 
@@ -69,7 +69,7 @@ Sugar AI integrates trusted third-party infrastructure providers strictly to ope
 
 - **Google Play Services & Google Play In-App Billing:** Core Android security checks, authentication helpers, and secure purchase/subscription processing. We do not store payment card numbers or banking data.
 - **Firebase (Authentication & Cloud Firestore):** Secure user authentication (Google Sign-In and Guest mode), user profiles, wallet/quota balances, chat threads, and configuration syncing.
-- **Google AdMob & Google UMP Consent SDK:** Privacy consent prompts and ad serving (Banner, Native, Interstitial, and Rewarded Video ads) for non-Premium users.
+- **Google AdMob & Google UMP Consent SDK:** Privacy consent prompts and ad serving (Banner, Native, Interstitial, and Rewarded Video ads) for non-Premium users. Google Mobile Ads may automatically collect and share Advertising ID (`AD_ID`), approximate IP location, app/ad interactions, crash logs, and diagnostics for advertising, analytics, and fraud prevention.
 - **Cloudflare Workers & Cloudflare R2 Storage:** API gateways, privacy/compliance pages, and hosted media storage for generated or companion imagery.
 - **AI Text & Image Inference APIs:** Generation of AI companion text responses and requested artwork based strictly on active conversation context and user prompts.
 - **IP Geolocation Services (`ipwho.is`, `ipapi.co`):** Best-effort IP-based country/city lookup for regional pricing and purchase analytics without accessing OS GPS sensors.
@@ -186,15 +186,29 @@ Use this checklist when filling out **App content → Data safety** in Google Pl
 
 | Category | Data Type | Collected | Shared | Ephemeral? | Optional or Required | Purposes |
 |---|---|---|---|---|---|---|
-| **Location** | **Approximate location** | **Yes** | No | No | Required for app analytics/config (best-effort IP lookup) | Analytics, App functionality (`SilentLocationService` IP `city`, `country`, `lat`, `lng`) |
-| **Personal info** | **Name** | **Yes** | No | No | Optional (Guest) / Collected (Onboarding & Google Sign-In) | App functionality, Account management, Personalization |
-| **Personal info** | **Email address** | **Yes** | No | No | Optional (only when using Google Sign-In, not Guest) | Account management, App functionality |
-| **Personal info** | **User IDs** | **Yes** | No | No | Required | Account management, App functionality (`ownerUid`, `userId`) |
-| **Messages** | **Other in-app messages** | **Yes** | Yes *(AI APIs generate replies)* | No *(stored in Firestore chats until deleted)* | Required for chat | App functionality |
-| **App activity** | **Other user-generated content** | **Yes** | Yes *(prompts sent to AI inference)* | No | Optional | App functionality (`custom_companions`, `roleplay_feedback`) |
-| **App activity** | **App interactions** | **Yes** | Yes *(AdMob interactions)* | No | Required | Analytics, Advertising or marketing, Fraud/Safety (`character_reports`, `subscription_open_logs`) |
-| **Financial info** | **Purchase history** | **Yes** | No *(verified via Google Play Billing)* | No | Optional *(only if user purchases)* | App functionality, Fraud prevention, Account management (`iap_transactions`) |
-| **Device or other IDs** | **Device or other IDs** | **Yes** | Yes *(AdMob `AD_ID`)* | No | Required *(advertising ID can be reset/opted out via Android settings)* | Account management (`deviceId`), Advertising or marketing, Analytics |
+| **Location** | **Approximate location** | **Yes** | **Yes** *(AdMob SDK + IP lookup)* | No | **Required** | Analytics, App functionality, Advertising or marketing |
+| **Personal info** | **Name** | **Yes** | No | No | **Required** *(required on onboarding Step 3 & Google Sign-In)* | App functionality, Account management, Personalization |
+| **Personal info** | **Email address** | **Yes** | No | No | **Optional** *(skipped when choosing Continue as Guest)* | Account management, App functionality |
+| **Personal info** | **User IDs** | **Yes** | No | No | **Required** | Account management, App functionality (`ownerUid`, `userId`) |
+| **Personal info** | **Sexual orientation** | **Yes** | No | No | **Required** *(onboarding `gender` + `lookingFor`)* | Personalization, App functionality |
+| **Personal info** | **Other info** *(age, gender)* | **Yes** | No | No | **Required** *(18+ age verification & gender step)* | Personalization, App functionality, Fraud prevention & compliance |
+| **Messages** | **Other in-app messages** | **Yes** | No *(or Yes if LLM provider retains prompts)* | No | **Optional** *(user chooses to chat)* | App functionality, Personalization |
+| **App activity** | **Other user-generated content** | **Yes** | No *(or Yes if LLM provider retains prompts)* | No | **Optional** *(custom companions, feedback, reports)* | App functionality, Personalization, Fraud prevention & compliance |
+| **App activity** | **App interactions** | **Yes** | **Yes** *(AdMob SDK)* | No | **Required** | Analytics, Advertising or marketing, App functionality |
+| **Financial info** | **Purchase history** | **Yes** | No *(verified via Google Play Billing)* | No | **Optional** *(only if user purchases)* | App functionality, Account management, Analytics, Fraud prevention |
+| **App info & performance** | **Crash logs** | No | **Yes** *(AdMob SDK)* | No | **Required** | Analytics, Fraud prevention & compliance |
+| **App info & performance** | **Diagnostics** | No | **Yes** *(AdMob SDK)* | No | **Required** | Analytics, Advertising or marketing, Fraud prevention & compliance |
+| **Device or other IDs** | **Device or other IDs** | **Yes** | **Yes** *(AdMob `AD_ID`)* | No | **Required** | Account management (`deviceId`), Advertising or marketing, Analytics, Fraud prevention & compliance |
+
+### Additional Play Console Declarations Summary
+
+| Play Console Section | Final Verified Selection |
+|---|---|
+| **Privacy Policy URL** | `https://rohit-vishwakarma.developeoneapps.workers.dev/sugar-ai/privacy-policy` |
+| **Advertising ID (`AD_ID`)** | **Yes** — **Advertising or marketing**, **Analytics**, **Fraud prevention, security, and compliance** |
+| **Target Audience** | **18 and over** only *(Appeal to children: No)* |
+| **App Category & Tags** | **App** → **Entertainment** *(Tags: `Entertainment`, `Lifestyle`)* |
+| **Content Rating (IARC)** | **All Other App Types** · Downloaded App: `No` · Online Content: `Yes` · User Content Sharing: `No` · Sexuality: `Yes` *(Non-primary, No visual depiction, Text references only)* · Digital Goods: `Yes` *(No random items / No cash rewards)* |
 
 ---
 

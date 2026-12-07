@@ -198,33 +198,33 @@ export default function SugarAiPrivacyPolicyPage() {
                   <strong>Account &amp; Profile Identifiers:</strong>
                   <ul className="mt-2 space-y-1.5 list-[circle] pl-5 text-sm sm:text-base">
                     <li>
-                      <em>Google Sign-In (OAuth via Firebase Authentication):</em> Display name, email address, profile photo URL, and Firebase User ID (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">ownerUid</code>).
+                      <em>Google Sign-In (OAuth via Firebase Authentication):</em> Display name (required), email address (optional, only collected if signing in with Google rather than Guest mode), profile photo URL, and Firebase User ID (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">ownerUid</code>).
                     </li>
                     <li>
-                      <em>Guest Mode (Anonymous Auth):</em> An auto-generated Firebase anonymous identifier and persistent application device identifier (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">deviceId</code>), requiring no email or password.
+                      <em>Guest Mode (Anonymous Auth / Persistent Device Profile):</em> A required display name entered during onboarding, an auto-generated Firebase anonymous identifier, and a persistent app/device identifier (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">deviceId</code>), requiring no email or password.
                     </li>
                   </ul>
                 </li>
                 <li>
-                  <strong>Onboarding &amp; Personalization Preferences:</strong> Age confirmation (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">18+</code>), gender identity, companion preferences (preferred gender, age range, visual style, vibe, and interests), app language, theme preference, and virtual currency/quota balances stored in Cloud Firestore and local app preferences via <code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">SharedPreferences</code>.
+                  <strong>Onboarding &amp; Personalization Preferences:</strong> Required age confirmation (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">18+</code> / Other info), user gender identity (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">gender</code>), companion gender preference (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">lookingFor</code>, categorized under <em>Sexual orientation</em> / companion matching preference in Google Play Data Safety), preferred companion age range, visual style, vibe, interests, app language, theme preference, and virtual currency/quota balances stored in Cloud Firestore and local app preferences via <code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">SharedPreferences</code>. Local companion search filtering stays strictly on-device and is not uploaded as search history.
                 </li>
                 <li>
-                  <strong>AI Chat Conversations, Roleplay &amp; Custom Companions:</strong> Text messages exchanged with AI companions or roleplay characters, custom companion definitions and prompts created by you, and generated image/scene requests. Conversation threads are stored per user in Cloud Firestore so chat history persists across sessions. Chat prompts are transmitted securely over HTTPS to AI text and image generation providers solely to produce your requested replies and artwork.
+                  <strong>AI Chat Conversations, Roleplay &amp; Custom Companions:</strong> Optional user-initiated chat messages exchanged with AI companions or roleplay characters, custom companion definitions and prompts created by you, and generated image/scene requests. Conversation threads are stored per user in Cloud Firestore until deleted by the user. Chat prompts are transmitted securely over HTTPS to AI text and image generation providers solely to return your requested replies and artwork.
                 </li>
                 <li>
-                  <strong>Approximate Location (IP-Based Region Only, No GPS):</strong> When setting up a profile or opening purchase/subscription screens, {appName} performs a best-effort HTTPS lookup via IP geolocation services to estimate approximate <code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">city</code>, <code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">country</code>, and coarse coordinates (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">lat</code>/<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">lng</code>). {appName} does <strong>not</strong> request Android OS fine or coarse GPS location permissions.
+                  <strong>Approximate Location (IP-Based Region Only, No GPS):</strong> When setting up a profile or opening purchase/subscription screens, {appName} performs a best-effort HTTPS lookup via IP geolocation services to estimate approximate <code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">city</code>, <code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">country</code>, and coarse coordinates (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">lat</code>/<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">lng</code>). Google Mobile Ads SDK (AdMob) also derives approximate coarse location from IP/network signals. {appName} does <strong>not</strong> request Android OS fine or coarse GPS location permissions.
                 </li>
                 <li>
-                  <strong>Purchase, Subscription &amp; Paywall Analytics:</strong> Non-sensitive transaction records (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">iap_transactions</code>, <code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">subscription_open_logs</code>), including product/plan identifiers, purchase status, platform, and user region. All payment card and billing credentials are processed exclusively by Google Play In-App Billing; {developerName} never accesses or stores payment card details.
+                  <strong>Purchase, Subscription &amp; Paywall Analytics:</strong> Optional non-sensitive transaction records (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">iap_transactions</code> when a purchase is made) and interaction/paywall logs (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">subscription_open_logs</code>), including product/plan identifiers, purchase status, platform, and user region. All payment card and billing credentials are processed exclusively by Google Play In-App Billing; {developerName} never accesses or stores payment card details.
                 </li>
                 <li>
-                  <strong>Moderation Reports &amp; Roleplay Feedback:</strong> Content flags or safety reports submitted via in-app Report controls (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">character_reports</code>) and optional feature requests (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">roleplay_feedback</code>).
+                  <strong>Moderation Reports &amp; Roleplay Feedback:</strong> Optional content flags or safety reports submitted via in-app Report controls (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">character_reports</code>) and optional roleplay requests (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">roleplay_feedback</code>).
                 </li>
                 <li>
-                  <strong>Technical &amp; Diagnostic Data:</strong> Platform identifier (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">android</code>/<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">ios</code>), app version, language/locale preference, and crash/error diagnostics used to keep the service reliable.
+                  <strong>Crash Logs, Diagnostics &amp; App Interactions:</strong> Technical platform metadata (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">android</code>/<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">ios</code>), app version, language/locale preference, and SDK-level crash logs, diagnostics, and ad interaction metrics automatically collected and shared by the <strong>Google Mobile Ads (AdMob) SDK</strong> for stability, analytics, ad delivery, and fraud prevention.
                 </li>
                 <li>
-                  <strong>Advertising Identifiers (Free / Freemium Tier Only):</strong> When ads are active for non-Premium users, the Google Mobile Ads SDK (AdMob) and Google User Messaging Platform (UMP) may read your device&rsquo;s resettable Advertising ID (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">AD_ID</code>) and interaction signals to serve compliant advertisements. Active Premium subscribers have ads disabled.
+                  <strong>Advertising Identifiers (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">AD_ID</code>, Freemium / Ad-Supported Tiers):</strong> The Google Mobile Ads SDK (AdMob) and Google User Messaging Platform (UMP) read your device&rsquo;s resettable Android Advertising ID (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">com.google.android.gms.permission.AD_ID</code>) and interaction signals for <strong>Advertising or marketing</strong>, <strong>Analytics</strong>, and <strong>Fraud prevention, security, and compliance</strong>. Active Premium subscribers have in-app ads disabled.
                 </li>
               </ul>
             </section>
@@ -279,7 +279,7 @@ export default function SugarAiPrivacyPolicyPage() {
                   <strong>Firebase (Authentication &amp; Cloud Firestore):</strong> Secure user authentication (Google Sign-In and Guest mode), user profiles, wallet/quota balances, chat threads, and configuration syncing.
                 </li>
                 <li>
-                  <strong>Google AdMob &amp; Google UMP Consent SDK:</strong> Privacy consent prompts and ad serving (Banner, Native, Interstitial, and Rewarded Video ads) for non-Premium users.
+                  <strong>Google AdMob &amp; Google UMP Consent SDK:</strong> Privacy consent prompts and ad serving (Banner, Native, Interstitial, and Rewarded Video ads) for non-Premium users. Google Mobile Ads may automatically collect and share Advertising ID (<code className="font-mono text-xs sm:text-sm bg-[#F3F4F6] px-1 py-0.5 rounded">AD_ID</code>), approximate IP location, app/ad interactions, crash logs, and diagnostics for advertising, analytics, and fraud prevention.
                 </li>
                 <li>
                   <strong>Cloudflare Workers &amp; Cloudflare R2 Storage:</strong> API gateways, privacy/compliance pages, and hosted media storage for generated or companion imagery.
@@ -475,6 +475,15 @@ export default function SugarAiPrivacyPolicyPage() {
                     >
                       {email}
                     </a>
+                  </p>
+                  <p className="text-sm text-[#4B5563]">
+                    Website:{" "}
+                    <Link
+                      href="/"
+                      className={`text-[#085EC7] font-medium underline underline-offset-2 hover:text-[#101314] break-all ${focusRingClass}`}
+                    >
+                      https://rohit-vishwakarma.developeoneapps.workers.dev
+                    </Link>
                   </p>
                 </div>
                 <a
